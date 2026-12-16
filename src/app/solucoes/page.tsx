@@ -3,7 +3,7 @@ import { PageIntro, SpecialtyCards, ContactCTA } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Soluções",
   description:
-    "Tecnologia, marketing e comunicação conectados às necessidades da sua operação.",
+    "Soluções de CRM, IA, Cloud, automação e presença digital.",
   alternates: { canonical: "/solucoes" },
 };
 export default function Solutions() {
@@ -11,12 +11,11 @@ export default function Solutions() {
     <>
       <PageIntro
         label="NOSSAS SOLUÇÕES"
-        title="Três especialidades. Uma visão integrada."
+        title="Cinco soluções. Um negócio mais inteligente."
       >
-        Tecnologia, marketing e comunicação para pequenas empresas,
-        profissionais, instituições e organizações.
+        Soluções independentes ou integradas, adaptadas às necessidades de cada empresa.
       </PageIntro>
-      <section className="container section-bottom" aria-label="Especialidades">
+      <section className="container section-bottom" aria-label="Produtos comerciais">
         <SpecialtyCards detailed />
         <p className="section-note">
           Cada projeto começa pela definição do escopo. As frentes podem ser

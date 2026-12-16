@@ -4,7 +4,7 @@ import { process } from "@/config/site";
 export const metadata: Metadata = {
   title: "Sobre",
   description:
-    "Conheça a WOA TEC — Soluções Digitais: tecnologia, marketing e comunicação para sua operação.",
+    "Conheça a WOA TEC — Soluções Digitais: tecnologia, inteligência artificial, automação e Cloud.",
   alternates: { canonical: "/sobre" },
 };
 export default function About() {
@@ -12,11 +12,9 @@ export default function About() {
     <>
       <PageIntro
         label="SOBRE A WOA TEC"
-        title="Conectamos ideias, pessoas e tecnologia."
+        title="Tecnologia e inteligência para empresas evoluírem."
       >
-        A WOA TEC — Soluções Digitais é uma empresa brasileira que oferece
-        tecnologia, marketing e comunicação para pequenas empresas,
-        profissionais, instituições e organizações.
+        A WOA TEC é uma consultoria de tecnologia especializada em digitalização empresarial, inteligência artificial, automação de processos e infraestrutura Cloud.
       </PageIntro>
       <section className="container about-grid section-bottom">
         <h2>
@@ -26,9 +24,7 @@ export default function About() {
         </h2>
         <div>
           <p className="lead">
-            Uma presença digital envolve estratégia, experiência e continuidade.
-            Nossa proposta é aproximar essas frentes para construir soluções
-            alinhadas ao contexto de cada projeto.
+            Desenvolvemos e integramos soluções para empresas que desejam modernizar operações, melhorar o relacionamento com clientes e ampliar resultados.
           </p>
           <p className="mt-6 muted">
             O trabalho parte de uma conversa sobre necessidades e prioridades,
@@ -40,7 +36,7 @@ export default function About() {
       <section className="section section-tinted">
         <div className="container">
           <p className="eyebrow">NOSSO PROCESSO</p>
-          <h2 className="mb-10">Da conversa à construção.</h2>
+          <h2 className="mb-10">Da necessidade à solução.</h2>
           <div className="process-grid">
             {process.map(([title, text], i) => (
               <article key={title}>

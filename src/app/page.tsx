@@ -2,13 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink, SpecialtyCards, ContactCTA } from "@/components/ui";
-import { site, process } from "@/config/site";
+import { site, process, segments } from "@/config/site";
 import { DigitalGlobe } from "@/components/digital-globe";
-import {
-  InstitutionalSection,
-  InstagramSection,
-  BrandStrip,
-} from "@/components/institutional-sections";
+import { InstagramSection } from "@/components/institutional-sections";
+import { CommercialPlans } from "@/components/commercial-plans";
+import { ContactForm } from "@/components/contact-form";
 import { HomeCases } from "@/components/home-cases";
 import "./woa-home.css";
 
@@ -21,16 +19,13 @@ export default function Home() {
         <div className="hero container woa-home-hero">
           <div className="hero-copy">
             <p className="eyebrow">
-              <span className="status-dot" /> ESTRATÉGIA. TECNOLOGIA. CONEXÃO.
+              <span className="status-dot" /> TECNOLOGIA · IA · AUTOMAÇÃO · CLOUD
             </p>
             <h1>
-              Transformamos<br />
-              projetos em<br />
-              <span>operações digitais.</span>
+              Tecnologia inteligente para <span>transformar negócios.</span>
             </h1>
             <p className="lead">
-              Tecnologia, marketing e comunicação integrados para gerar
-              presença, engajamento e resultados reais.
+              Integramos CRM, inteligência artificial, Cloud e automação para ajudar empresas a otimizar operações, conquistar clientes e crescer.
             </p>
             <div className="hero-actions">
               <ButtonLink href="/contato">Solicitar uma proposta</ButtonLink>
@@ -39,7 +34,7 @@ export default function Home() {
               </ButtonLink>
             </div>
             <p className="hero-audience">
-              Para pequenas empresas, profissionais e organizações.
+              Soluções empresariais integradas.
             </p>
           </div>
           <div className="woa-hero-art">
@@ -59,45 +54,48 @@ export default function Home() {
               <DigitalGlobe />
             )}
             <span className="woa-hero-caption" aria-hidden="true">
-              TECNOLOGIA · ESTRATÉGIA · CONEXÃO
+              TECNOLOGIA · IA · AUTOMAÇÃO · CLOUD
             </span>
           </div>
         </div>
       </section>
 
-      <div className="expertise-strip">
-        <div className="container">
-          <span>Tecnologia &amp; engenharia</span>
-          <span aria-hidden="true">✳</span>
-          <span>Marketing &amp; performance</span>
-          <span aria-hidden="true">✳</span>
-          <span>Comunicação &amp; social media</span>
-        </div>
-      </div>
+      <section className="section container" id="sobre">
+        <h2>Tecnologia e inteligência para empresas evoluírem.</h2>
+        <p className="lead mt-6">A WOA TEC é uma consultoria de tecnologia especializada em digitalização empresarial, inteligência artificial, automação de processos e infraestrutura Cloud.</p>
+        <p className="muted mt-4">Desenvolvemos e integramos soluções para empresas que desejam modernizar operações, melhorar o relacionamento com clientes e ampliar resultados.</p>
+        <ul className="service-list mt-6"><li>Soluções integradas</li><li>Tecnologia e automação</li><li>Implantação personalizada</li><li>Suporte e evolução contínua</li></ul>
+      </section>
 
       <section className="section container solutions-section">
         <div className="section-heading">
           <div>
             <p className="eyebrow">01 — NOSSAS SOLUÇÕES</p>
             <h2>
-              Seu negócio tem um próximo passo.<br />
-              Nós ajudamos a construir.
+              Cinco soluções. Um negócio mais inteligente.
             </h2>
           </div>
           <p>
-            Uma visão integrada para transformar
-            <br className="hidden md:block" /> necessidades em soluções digitais.
+            Soluções independentes ou integradas, adaptadas às necessidades de cada empresa.
           </p>
         </div>
         <SpecialtyCards />
       </section>
 
-      <section className="section section-tinted woa-cases-section">
+      <section className="section container" id="segmentos">
+        <h2>Tecnologia aplicada à realidade de cada negócio.</h2>
+        <div className="segment-grid mt-8">
+          {segments.map(([name, description]) => <article className="specialty-card" key={name}><h3>{name}</h3><p>{description}</p></article>)}
+        </div>
+        <p className="section-note">Cada negócio possui necessidades próprias. Desenvolvemos soluções adequadas à sua operação.</p>
+      </section>
+
+      <section className="section section-tinted woa-cases-section" id="cases">
         <div className="container">
           <div className="section-heading">
             <div>
               <p className="eyebrow">02 — PROJETOS</p>
-              <h2>Projetos reais. Soluções com propósito.</h2>
+              <h2>Tecnologia aplicada a resultados reais.</h2>
             </div>
             <Link className="text-link" href="/projetos">
               Conhecer o portfólio <span aria-hidden="true">↗</span>
@@ -107,7 +105,6 @@ export default function Home() {
         </div>
       </section>
 
-      <InstitutionalSection />
 
       {/* A águia é símbolo da WOA TEC, não fotografia de nenhum case. */}
       <section className="woa-eagle-band" aria-labelledby="woa-eagle-title">
@@ -119,8 +116,7 @@ export default function Home() {
               <span>Atenção a cada detalhe.</span>
             </h2>
             <p>
-              Transformamos desafios digitais em caminhos claros, combinando
-              estratégia, tecnologia e comunicação para cada projeto.
+              Transformamos desafios digitais em soluções integradas, com arquitetura e implantação dimensionadas para cada negócio.
             </p>
             <Link href="/sobre" className="woa-eagle-link">
               Conheça a WOA TEC <span aria-hidden="true">↗</span>
@@ -142,7 +138,7 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">04 — COMO TRABALHAMOS</p>
-            <h2>Clareza em cada etapa.</h2>
+            <h2>Da necessidade à solução.</h2>
           </div>
           <p>
             Do primeiro entendimento<br />à evolução do projeto.
@@ -158,8 +154,18 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <section className="section container" aria-label="Tecnologias de referência">
+        <h2>Tecnologias de referência.</h2>
+        <p className="lead mt-6">Next.js · React · TypeScript · Supabase · Vercel · GitHub Actions · Docker · OpenAI API · n8n · APIs e integrações empresariais.</p>
+        <p className="muted mt-4">A infraestrutura será dimensionada conforme as necessidades de cada cliente, podendo incluir AWS e outros provedores Cloud.</p>
+      </section>
+      <CommercialPlans />
+      <section className="section container" id="contato">
+        <h2>Vamos transformar seu negócio com tecnologia?</h2>
+        <p className="lead mt-4 mb-8">Conte quais desafios sua empresa deseja resolver.</p>
+        <ContactForm />
+      </section>
       <InstagramSection />
-      <BrandStrip />
       <ContactCTA />
     </>
   );

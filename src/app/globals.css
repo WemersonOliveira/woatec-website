@@ -3183,3 +3183,8 @@ body:has(form:focus-within) .floating-whatsapp { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .floating-whatsapp { transition: none; }
 }
+
+/* WTEC-3 — cinco soluções e segmentos, sem alterar os tokens da marca. */
+.segment-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 250px),1fr));gap:1rem}
+.commercial-tabs {display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
+.commercial-tabs button[aria-pressed="true"] {border-color:#d9ad62;color:inherit;box-shadow:inset 0 -3px #d9ad62}
