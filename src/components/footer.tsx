@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui";
-import { getInstagramProfile, getWhatsAppUrl, navigation } from "@/config/site";
+import { getInstagramProfile, getWhatsAppUrl, navigation, specialties } from "@/config/site";
 
 export function Footer() {
   const instagram = getInstagramProfile();
@@ -12,12 +12,12 @@ export function Footer() {
           <div className="footer-brand">
             <Logo />
             <p>
-              Tecnologia, marketing e comunicação conectados para transformar
-              ideias em soluções digitais.
+              Tecnologia | IA | Automação | Cloud
             </p>
           </div>
           <nav className="footer-column" aria-label="Navegação do rodapé">
             <h2>Navegação</h2>
+            <Link href="/#segmentos">Segmentos</Link>
             {navigation.map(([href, label]) => (
               <Link key={href} href={href}>
                 {label}
@@ -26,11 +26,9 @@ export function Footer() {
           </nav>
           <nav className="footer-column" aria-label="Soluções no rodapé">
             <h2>Soluções</h2>
-            <Link href="/solucoes#tecnologia">
-              Tecnologia e Engenharia Digital
-            </Link>
-            <Link href="/solucoes#marketing">Marketing Digital</Link>
-            <Link href="/solucoes#comunicacao">Comunicação e Social Media</Link>
+            {specialties.map((item) => (
+              <Link key={item.id} href={`/solucoes#${item.id}`}>{item.title}</Link>
+            ))}
           </nav>
           <div className="footer-column">
             <h2>Presença digital</h2>

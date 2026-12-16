@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro, WhatsAppButton } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
-import { pricing } from "@/config/plans";
+import { pricing, legacyPlanNames } from "@/config/plans";
 export const metadata: Metadata = {
   title: "Contato",
   description:
-    "Prepare sua solicitação de proposta para a WOA TEC. Formulário em fase de integração.",
+    "Solicite uma proposta para os desafios tecnológicos da sua empresa.",
   alternates: { canonical: "/contato" },
 };
 export default async function Contact({
@@ -16,11 +16,11 @@ export default async function Contact({
 }) {
   const { plano } = await searchParams;
   const plan = [...pricing.projects, ...pricing.monthly].find(
-    (item) => item.name === plano,
+    (item) => item.name === (plano ? legacyPlanNames[plano] ?? plano : plano),
   )?.name;
   return (
     <>
-      <PageIntro label="VAMOS CONVERSAR" title="O que você quer construir?">
+      <PageIntro label="VAMOS CONVERSAR" title="Vamos transformar seu negócio com tecnologia?">
         Compartilhe o contexto do seu projeto. O primeiro passo é entender o que
         faz sentido para sua operação.
       </PageIntro>

@@ -12,19 +12,18 @@ export default function Plans() {
     <>
       <PageIntro
         label="FORMATOS DE CONTRATAÇÃO"
-        title="O formato certo para o seu momento."
+        title="Uma solução para cada necessidade."
       >
         Projetos com escopo definido ou serviços contínuos. Duas categorias
         independentes para diferentes necessidades.
       </PageIntro>
       <div className="container section-bottom">
         <p className="notice mb-12">
-          Valores de referência, sujeitos à definição de escopo. Entregas,
-          prazos e condições serão estabelecidos em proposta personalizada.
+          Valores de referência. O escopo e os custos de ferramentas de terceiros serão definidos na proposta comercial.
         </p>
         {[
           {
-            title: "Projetos fechados",
+            title: "Projetos de implantação",
             text: "Para uma entrega com escopo, etapas e conclusão definidos.",
             plans: pricing.projects,
             monthly: false,
