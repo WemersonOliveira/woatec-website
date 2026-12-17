@@ -129,11 +129,11 @@ export default function Home() {
           </div>
           <div className="woa-eagle-art">
             <Image
-              src="/images/aguia-crm.webp"
+              src={site.eagle}
               fill
               sizes="(max-width: 800px) 100vw, 45vw"
-              alt="Mascote da WOA TEC, águia com tablet de CRM e tecnologias integradas"
-              className="woa-eagle-image woa-eagle-mascot"
+              alt="Águia tecnológica da identidade visual WOA TEC"
+              className="woa-eagle-image"
             />
           </div>
         </div>

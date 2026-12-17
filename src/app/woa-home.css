@@ -214,18 +214,11 @@
   filter:blur(18px);
 }
 .woa-tech-art img { width:100%; height:auto; animation:woa-home-float 8s ease-in-out infinite; }
-.woa-eagle-art:has(.woa-eagle-mascot) { overflow:visible; isolation:isolate; }
-.woa-eagle-art:has(.woa-eagle-mascot)::after { display:none; }
-.woa-eagle-mascot {
-  object-fit:contain; object-position:center;
-  animation:woa-home-float 10s ease-in-out infinite;
-  filter:drop-shadow(0 16px 28px #0005);
-}
 @media(max-width:900px) {
   .woa-tech-overview { grid-template-columns:1fr; }
   .woa-tech-art { max-width:530px; margin:auto; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .woa-tech-art img,.woa-eagle-mascot { animation:none; }
+  .woa-tech-art img { animation:none; }
   .woa-case-card:hover .woa-device-scene { transform:none; }
 }
