@@ -74,7 +74,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section container solutions-section">
+      <section className="section container solutions-section" id="solucoes">
         <div className="section-heading">
           <div>
             <p className="eyebrow">01 — NOSSAS SOLUÇÕES</p>

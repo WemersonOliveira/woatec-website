@@ -837,50 +837,51 @@ h3 {
 
 }
 
-.card-top {
-
-  display: flex;
-
-  justify-content: space-between;
-
-  align-items: center;
-
-  color: var(--accent);
-
-  font-family: var(--font-space), sans-serif;
-
-  font-size: 0.8rem;
-
-  margin-bottom: 25px;
-
-}
-
-.service-icon {
-
-  width: 44px;
-
-  height: 44px;
-
+.specialty-card .card-top {
   display: grid;
-
   place-items: center;
-
-  border: 1px solid #b6cddd;
-
-  background: var(--blue-ice);
-
-  color: var(--blue-mid);
-
-  border-radius: 12px;
-
+  margin-bottom: 18px;
+  background: radial-gradient(ellipse closest-side, #aedaff9c, transparent);
 }
 
-.service-icon svg {
+.specialty-card .card-top img {
+  width: min(100%, 180px);
+  height: auto;
+  filter: drop-shadow(0 10px 8px #173d6129);
+}
 
-  width: 23px;
+.solutions-section .specialty-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 
-  height: 23px;
+.solutions-section .specialty-card {
+  flex: 0 1 calc((100% - 36px) / 3);
+  border-radius: 22px;
+  padding-top: 18px;
+}
 
+.solutions-section .specialty-card h3 {
+  min-height: 0;
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+
+@media (max-width: 980px) {
+  .solutions-section .specialty-card { flex-basis: calc(50% - 9px); }
+}
+
+@media (max-width: 650px) {
+  .solutions-section .specialty-card { flex-basis: 100%; }
+  .specialty-card .card-top img { width: 146px; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .specialty-card .card-top img { transition: transform .3s; }
+  .specialty-card:is(:hover, :focus-within) .card-top img {
+    transform: translateY(-5px) scale(1.04);
+  }
 }
 
 .specialty-card h3 {
@@ -997,7 +998,7 @@ h3 {
 
   display: grid;
 
-  grid-template-columns: 70px 1fr 1.3fr 1fr;
+  grid-template-columns: 120px 1fr 1.3fr 1fr;
 
   gap: 28px;
 
@@ -1013,17 +1014,7 @@ h3 {
 
 }
 
-.specialty-grid-detailed .card-top {
-
-  flex-direction: column;
-
-  align-items: flex-start;
-
-  gap: 20px;
-
-  margin: 0;
-
-}
+.specialty-grid-detailed .card-top { margin: 0; align-self: center; }
 
 .specialty-grid-detailed .service-content {
 
@@ -2453,7 +2444,7 @@ textarea {
 
   .specialty-grid-detailed .specialty-card {
 
-    grid-template-columns: 50px 1fr 1.3fr;
+    grid-template-columns: 100px 1fr 1.3fr;
 
   }
 
@@ -2679,13 +2670,7 @@ textarea {
 
   }
 
-  .specialty-grid-detailed .card-top {
-
-    flex-direction: row;
-
-    align-items: center;
-
-  }
+  .specialty-grid-detailed .card-top { width: 146px; }
 
   .specialty-grid-detailed .service-content {
 

@@ -67,33 +67,13 @@ export function SpecialtyCards({ detailed = false }: { detailed?: boolean }) {
           id={detailed ? item.id : undefined}
         >
           <div className="card-top">
-            <span className="service-icon" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                focusable="false"
-              >
-                {item.number === "01" ? (
-                  <>
-                    <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18" />
-                  </>
-                ) : item.number === "02" ? (
-                  <>
-                    <path d="M4 20h16M6 16v-4m6 4V8m6 8V4M4 8l6-5 5 2 5-3" />
-                  </>
-                ) : (
-                  <>
-                    <path d="M4 5h16v12H9l-5 4V5Z" />
-                    <path d="M8 9h8m-8 4h5" />
-                  </>
-                )}
-              </svg>
-            </span>
-            <span>{item.number} /</span>
+            <Image
+              src={`/images/visual/solucao-${item.id}.webp`}
+              alt=""
+              width={360}
+              height={360}
+              sizes="180px"
+            />
           </div>
           <h3>{item.title}</h3>
           <p>{item.description}</p>
