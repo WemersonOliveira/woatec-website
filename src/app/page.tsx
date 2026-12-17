@@ -14,6 +14,13 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const segmentImages = ["cafeteria", "clinica", "advocacia", "contabilidade", "empresas"] as const;
 
+const technologies = [
+  ["nextdotjs", "Next.js"], ["react", "React"], ["typescript", "TypeScript"],
+  ["supabase", "Supabase"], ["vercel", "Vercel"], ["githubactions", "GitHub Actions"],
+  ["docker", "Docker"], ["openai", "OpenAI API"], ["n8n", "n8n"],
+  ["api", "APIs e integrações empresariais"],
+] as const;
+
 export default function Home() {
   return (
     <>
@@ -146,30 +153,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section container">
+      <section className="section container" id="processo">
         <div className="section-heading">
           <div>
             <p className="eyebrow">04 — COMO TRABALHAMOS</p>
             <h2>Da necessidade à solução.</h2>
           </div>
-          <p>
-            Do primeiro entendimento<br />à evolução do projeto.
-          </p>
+          <p>Do primeiro entendimento<br />à evolução do projeto.</p>
         </div>
-        <div className="process-grid">
+        <ol className="project-steps">
           {process.map(([title, text], i) => (
-            <article key={title}>
-              <span>0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
+            <li key={title}>
+              <div className="step-art">
+                <Image src={`/images/visual/etapa-${i + 1}.webp`} width={320} height={320} sizes="142px" alt="" />
+                <span aria-hidden="true">{i + 1}</span>
+              </div>
+              <div><h3>{title}</h3><p>{text}</p></div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
-      <section className="section container" aria-label="Tecnologias de referência">
+      <section className="section container" id="tecnologias" aria-label="Tecnologias de referência">
         <h2>Tecnologias de referência.</h2>
-        <p className="lead mt-6">Next.js · React · TypeScript · Supabase · Vercel · GitHub Actions · Docker · OpenAI API · n8n · APIs e integrações empresariais.</p>
-        <p className="muted mt-4">A infraestrutura será dimensionada conforme as necessidades de cada cliente, podendo incluir AWS e outros provedores Cloud.</p>
+        <ul className="technology-list">
+          {technologies.map(([icon, name]) => (
+            <li key={icon}>
+              <Image src={`/images/visual/${icon}.svg`} width={40} height={40} alt="" />
+              <span>{name}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="muted mt-6">A infraestrutura será dimensionada conforme as necessidades de cada cliente, podendo incluir AWS e outros provedores Cloud.</p>
       </section>
       <CommercialPlans />
       <section className="section container" id="contato">
