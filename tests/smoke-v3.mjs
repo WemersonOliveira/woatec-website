@@ -10,10 +10,10 @@ async function page(path, checks) {
   for (const check of checks) assert.ok(html.includes(check), path + ": " + check);
   passed++;
 }
-await page("/", ["Tecnologia inteligente para", "transformar negócios.", "WOA CRM", "WOA AI Assistant", "WOA Cloud", "WOA Business Automation", "WOA Digital Presence", "Segmento empresarial", "Black November 2026"]);
+await page("/", ["Tecnologia inteligente para", "transformar negócios.", "WOA CRM", "WOA AI Assistant", "WOA Cloud", "WOA Business Automation", "WOA Digital Presence", "Segmento empresarial", "Black November 2026", "Super Aulas", "Aulas ao Vivo", "tecnologias-integradas.webp", "aguia-crm.webp"]);
 await page("/solucoes", ["Cinco soluções", 'id="crm"', 'id="ia"', 'id="cloud"', 'id="automacao"', 'id="presenca"']);
 await page("/sobre", ["Tecnologia e inteligência para empresas evoluírem"]);
-await page("/projetos", ["Black November 2026", "Captura real"]);
+await page("/projetos", ["Black November 2026", "Super Aulas", "Aulas ao Vivo", "Captura real", "PROJETO EM DESTAQUE"]);
 await page("/planos", ["Essentials", "Operação Integrada", "Enterprise"]);
 await page("/contato?plano=Digital%20Essentials", ["Plano de interesse:", "Essentials"]);
 await page("/privacidade", ["segmento empresarial"]);

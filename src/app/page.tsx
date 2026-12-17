@@ -60,11 +60,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section container" id="sobre">
+      <section className="section container woa-tech-overview" id="sobre">
+        <div className="woa-tech-copy">
         <h2>Tecnologia e inteligência para empresas evoluírem.</h2>
         <p className="lead mt-6">A WOA TEC é uma consultoria de tecnologia especializada em digitalização empresarial, inteligência artificial, automação de processos e infraestrutura Cloud.</p>
         <p className="muted mt-4">Desenvolvemos e integramos soluções para empresas que desejam modernizar operações, melhorar o relacionamento com clientes e ampliar resultados.</p>
         <ul className="service-list mt-6"><li>Soluções integradas</li><li>Tecnologia e automação</li><li>Implantação personalizada</li><li>Suporte e evolução contínua</li></ul>
+        </div>
+        <div className="woa-tech-art">
+          <Image src="/images/tecnologias-integradas.webp" alt="Ilustração 3D de CRM, inteligência artificial, automação e Cloud integrados em notebook e celular" width={1000} height={750} sizes="(max-width: 900px) 90vw, 42vw" />
+        </div>
       </section>
 
       <section className="section container solutions-section">
@@ -124,11 +129,11 @@ export default function Home() {
           </div>
           <div className="woa-eagle-art">
             <Image
-              src={site.eagle}
+              src="/images/aguia-crm.webp"
               fill
               sizes="(max-width: 800px) 100vw, 45vw"
-              alt="Águia tecnológica da identidade visual WOA TEC"
-              className="woa-eagle-image"
+              alt="Mascote da WOA TEC, águia com tablet de CRM e tecnologias integradas"
+              className="woa-eagle-image woa-eagle-mascot"
             />
           </div>
         </div>
