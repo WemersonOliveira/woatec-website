@@ -12,6 +12,8 @@ import "./woa-home.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+const segmentImages = ["cafeteria", "clinica", "advocacia", "contabilidade", "empresas"] as const;
+
 export default function Home() {
   return (
     <>
@@ -90,7 +92,12 @@ export default function Home() {
       <section className="section container" id="segmentos">
         <h2>Tecnologia aplicada à realidade de cada negócio.</h2>
         <div className="segment-grid mt-8">
-          {segments.map(([name, description]) => <article className="specialty-card" key={name}><h3>{name}</h3><p>{description}</p></article>)}
+          {segments.map(([name, description], index) => (
+            <article className="industry" key={name}>
+              <Image src={`/images/visual/${segmentImages[index]}.webp`} width={320} height={320} sizes="160px" alt="" />
+              <div><h3>{name}</h3><p>{description}</p></div>
+            </article>
+          ))}
         </div>
         <p className="section-note">Cada negócio possui necessidades próprias. Desenvolvemos soluções adequadas à sua operação.</p>
       </section>

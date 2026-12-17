@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro, ButtonLink } from "@/components/ui";
+import Image from "next/image";
 import { pricing, formatPrice } from "@/config/plans";
 export const metadata: Metadata = {
   title: "Planos",
@@ -46,7 +47,8 @@ export default function Plans() {
                   <p className="eyebrow">
                     {group.monthly ? "CONTINUIDADE" : "PROJETO"}
                   </p>
-                  <h3>{plan.name}</h3>
+                  <Image className="plan-art" src={`/images/visual/${plan.icon}.webp`} alt="" width={320} height={320} sizes="112px" />
+            <h3>{plan.name}</h3>
                   <div className="price">
                     {pricing.visible ? (
                       <>
