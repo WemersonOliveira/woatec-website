@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacidade" },
 };
 
-const updatedAt = "16 de dezembro de 2026";
+const updatedAt = "17 de dezembro de 2026";
 const privacyEmail = "tecwoa@gmail.com";
 
 export default function Privacy() {
@@ -57,19 +57,21 @@ export default function Privacy() {
           preferencialmente o e-mail de privacidade indicado.
         </p>
 
-        <h2>2. Quais informações aparecem na solicitação de proposta</h2>
+        <h2>2. Diagnóstico Digital e Comercial</h2>
         <p>
-          Na página inicial e na página de contato, o formulário apresenta campos para nome, empresa
-          ou instituição, e-mail, WhatsApp, segmento empresarial, solução de interesse e descrição do
-          projeto. Esses campos ajudam a organizar solicitações relacionadas
-          a CRM, inteligência artificial, Cloud, automação e presença digital.
-          O envio de uma mensagem também pode ocorrer diretamente pelos
-          canais de contato disponibilizados no site.
+          Ao iniciar o diagnóstico na página inicial ou em Contato, você acessa o
+          Google Forms dentro do site ou em uma nova aba. O Google pode processar
+          dados técnicos de acesso conforme sua{" "}
+          <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
         </p>
         <p>
-          Evite inserir senhas, documentos, informações financeiras ou dados
-          sensíveis na descrição do projeto.
+          O formulário solicita nome, empresa, e-mail, WhatsApp, canais digitais,
+          segmento empresarial, estrutura da operação, ferramentas utilizadas,
+          necessidades e disponibilidade para uma reunião. Ao enviar, suas respostas
+          são coletadas pelo Google Forms para análise da WOA TEC. O site não envia
+          uma segunda cópia dessas respostas ao seu banco de dados.
         </p>
+        <p>Não inclua senhas, documentos, dados financeiros ou informações sensíveis nas respostas.</p>
 
         <h2>3. Finalidades do relacionamento comercial</h2>
         <p>
@@ -163,7 +165,7 @@ export default function Privacy() {
           endereço da página, endereço IP, informações do navegador e
           identificadores de cookies. A integração atual registra eventos de
           visualização de página (PageView); não transmite ao Pixel os campos
-          do formulário de proposta e não realiza correspondência avançada.
+          do diagnóstico e não realiza correspondência avançada.
         </p>
         <p>
           Sua escolha de publicidade é guardada neste navegador. Use o botão

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro, WhatsAppButton } from "@/components/ui";
-import { ContactForm } from "@/components/contact-form";
+import { Diagnostic } from "@/components/diagnostic";
 import { pricing, legacyPlanNames } from "@/config/plans";
 export const metadata: Metadata = {
   title: "Contato",
@@ -26,9 +26,9 @@ export default async function Contact({
       </PageIntro>
       <section
         className="container contact-grid section-bottom"
-        aria-label="Solicitação de proposta"
+        aria-label="Diagnóstico e contato"
       >
-        <ContactForm plan={plan} />
+        <Diagnostic plan={plan} />
         <aside className="contact-aside">
           <p className="eyebrow">CONEXÕES QUE IMPORTAM</p>
           <h2>Uma boa solução começa com escuta.</h2>
