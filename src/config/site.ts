@@ -5,7 +5,7 @@ export const site = {
   url: "https://woatec.com.br",
 
   description:
-    "Integramos tecnologia, marketing e comunicação para desenvolver soluções digitais que geram presença, oportunidades e resultados.",
+    "Consultoria em tecnologia, inteligência artificial, automação e Cloud para empresas.",
 
   logo: "/brand/woa-tec-logo.png",
 
@@ -97,73 +97,34 @@ export const navigation = [
   ["/contato", "Contato"],
 ] as const;
 
-// Especialidades e serviços.
+// Produtos comerciais — Jira WTEC-3, COPY V3.0.
 export const specialties = [
-  {
-    number: "01",
-    title: "Tecnologia e Engenharia Digital",
-    short: "Tecnologia",
-
-    description:
-      "Apresente sua empresa com um site profissional e simplifique a rotina com sistemas e integrações feitos para sua operação.",
-
-    items: [
-      "Sites e experiências web",
-      "Sistemas e plataformas",
-      "Integrações e automações",
-    ],
-  },
-
-  {
-    number: "02",
-    title: "Marketing Digital e Performance",
-    short: "Marketing",
-
-    description:
-      "Organize sua presença digital, planeje campanhas e acompanhe os resultados para orientar as próximas decisões do negócio.",
-
-    items: [
-      "Planejamento digital",
-      "Campanhas e mídia",
-      "Análise e acompanhamento",
-    ],
-  },
-
-  {
-    number: "03",
-    title: "Comunicação e Social Media",
-    short: "Comunicação",
-
-    description:
-      "Mantenha uma presença consistente nas redes sociais, com conteúdo planejado e uma comunicação que explica o valor do seu trabalho.",
-
-    items: [
-      "Estratégia de conteúdo",
-      "Presença nas redes sociais",
-      "Comunicação de marca",
-    ],
-  },
+  { number: "01", id: "crm", title: "WOA CRM & Sales", description: "CRM, gestão de clientes, funil comercial e automação de vendas.", items: ["Gestão de clientes e leads", "WhatsApp e e-mail marketing", "Automação comercial"] },
+  { number: "02", id: "ia", title: "WOA AI Assistant", description: "Agentes inteligentes, atendimento automatizado e qualificação de leads.", items: ["Agentes de IA", "Chatbots e assistentes virtuais", "Qualificação de oportunidades"] },
+  { number: "03", id: "cloud", title: "WOA Cloud & Security", description: "Infraestrutura Cloud, migração, armazenamento, backup e segurança.", items: ["Migração e infraestrutura", "Backup e segurança", "Monitoramento"] },
+  { number: "04", id: "automacao", title: "WOA Business Automation", description: "Integração de sistemas, workflows, dashboards e inteligência operacional.", items: ["Integração de sistemas", "Automação de processos", "Dashboards e workflows"] },
+  { number: "05", id: "presenca", title: "WOA Digital Presence", description: "Sites profissionais, landing pages, SEO e geração de clientes.", items: ["Sites e landing pages", "SEO e presença digital", "Captação de clientes"] },
 ];
-
-// Etapas do processo de trabalho.
+export const segments = [
+  ["Restaurantes, bares e cafeterias", "Reservas, fidelização, atendimento e automação comercial."],
+  ["Clínicas e consultórios", "Agendamentos, atendimento inteligente e relacionamento com pacientes."],
+  ["Advocacia", "Captação, triagem e gestão de oportunidades."],
+  ["Contabilidade", "Onboarding, documentos, comunicação e automação de processos."],
+  ["Empresas em geral", "CRM, Cloud, integração de sistemas e transformação digital."],
+] as const;
+export const serviceOptions = [
+  "CRM e automação comercial",
+  "Inteligência Artificial e atendimento",
+  "Cloud e segurança",
+  "Automação e integração de sistemas",
+  "Sites e presença digital",
+  "Projeto integrado",
+  "Consultoria e diagnóstico",
+  "Outro",
+] as const;
 export const process = [
-  [
-    "Escutar",
-    "Entendemos o contexto, os desafios e o que seu projeto precisa alcançar.",
-  ],
-
-  [
-    "Planejar",
-    "Definimos prioridades, escopo e um caminho claro para a execução.",
-  ],
-
-  [
-    "Construir",
-    "Conectamos estratégia, design e tecnologia em entregas alinhadas.",
-  ],
-
-  [
-    "Evoluir",
-    "Avaliamos os próximos passos conforme a necessidade da operação.",
-  ],
+  ["Diagnóstico", "Entendemos o negócio e seus desafios."],
+  ["Planejamento", "Definimos a solução e o escopo."],
+  ["Implementação", "Configuramos, desenvolvemos e integramos."],
+  ["Evolução", "Acompanhamos, mantemos e aprimoramos."],
 ] as const;

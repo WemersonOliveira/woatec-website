@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacidade" },
 };
 
-const updatedAt = "12 de novembro de 2026";
+const updatedAt = "16 de dezembro de 2026";
 const privacyEmail = "tecwoa@gmail.com";
 
 export default function Privacy() {
@@ -21,7 +21,7 @@ export default function Privacy() {
       <PageIntro label="SEUS DADOS, SUAS ESCOLHAS" title="Política de Privacidade">
         Saiba como a WOA TEC — Soluções Digitais trata questões de privacidade
         em sua presença digital, na apresentação de soluções em tecnologia,
-        marketing e comunicação e nos canais de relacionamento comercial.
+        inteligência artificial, automação e Cloud e nos canais de relacionamento comercial.
         Esta política é específica de woatec.com.br.
       </PageIntro>
       <article className="container prose section-bottom">
@@ -59,10 +59,10 @@ export default function Privacy() {
 
         <h2>2. Quais informações aparecem na solicitação de proposta</h2>
         <p>
-          Na página de contato, o formulário apresenta campos para nome, empresa
-          ou instituição, e-mail, WhatsApp, tipo de serviço e descrição do
+          Na página inicial e na página de contato, o formulário apresenta campos para nome, empresa
+          ou instituição, e-mail, WhatsApp, segmento empresarial, solução de interesse e descrição do
           projeto. Esses campos ajudam a organizar solicitações relacionadas
-          a sites, plataformas, integrações, marketing digital e comunicação.
+          a CRM, inteligência artificial, Cloud, automação e presença digital.
           O envio de uma mensagem também pode ocorrer diretamente pelos
           canais de contato disponibilizados no site.
         </p>
@@ -76,7 +76,7 @@ export default function Privacy() {
           As informações recebidas nos canais comerciais podem ser utilizadas
           para compreender as necessidades do projeto, responder pedidos
           de orçamento, elaborar propostas de criação de sites e soluções
-          tecnológicas, apresentar serviços de marketing e comunicação e
+          tecnológicas, apresentar soluções de inteligência artificial, Cloud, automação e presença digital e
           acompanhar o atendimento solicitado. O tratamento deve observar
           as finalidades informadas e as bases legais aplicáveis da LGPD.
         </p>

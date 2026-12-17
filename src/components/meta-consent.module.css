@@ -59,3 +59,11 @@
 @media (prefers-reduced-motion: reduce) {
   .preferencesButton, .actions button { transition: none; }
 }
+@media(max-width:1100px) {
+  .preferencesButton {
+    position:absolute;
+    min-height:44px;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    left:max(5vw,env(safe-area-inset-left));
+  }
+}

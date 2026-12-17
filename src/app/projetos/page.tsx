@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { PageIntro, ProjectCards, ContactCTA } from "@/components/ui";
+import { PageIntro, ContactCTA } from "@/components/ui";
+import { HomeCases } from "@/components/home-cases";
+import "../woa-home.css";
 export const metadata: Metadata = {
   title: "Projetos",
   description: "Espaço para o portfólio e os cases autorizados da WOA TEC.",
@@ -8,20 +10,14 @@ export const metadata: Metadata = {
 export default function Projects() {
   return (
     <>
-      <PageIntro label="PORTFÓLIO & CASES" title="Experiência que ganha forma.">
-        Este espaço está sendo preparado para apresentar trabalhos e
-        experiências técnicas com contexto, escopo e materiais autorizados.
+      <PageIntro label="PORTFÓLIO & CASES" title="Tecnologia aplicada a resultados reais.">
+        Conheça os projetos da WOA TEC, com entregas e materiais reais.
       </PageIntro>
       <section
         className="container section-bottom"
-        aria-label="Portfólio em preparação"
+        aria-label="Portfólio de projetos"
       >
-        <div className="notice mb-8">
-          Portfólio em preparação. Os espaços abaixo são placeholders visuais e
-          não representam projetos publicados, clientes ou resultados
-          comprovados.
-        </div>
-        <ProjectCards />
+        <HomeCases />
       </section>
       <ContactCTA />
     </>

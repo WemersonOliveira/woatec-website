@@ -1,9 +1,11 @@
 
 import { NextRequest, NextResponse } from "next/server";
+import { segments, serviceOptions } from "@/config/site";
 
 export const runtime = "nodejs";
 
 const allowedServices = new Set([
+  ...serviceOptions,
   "Tecnologia e Engenharia Digital",
   "Marketing Digital e Performance",
   "Comunicação e Social Media",
@@ -65,7 +67,9 @@ export async function POST(request: NextRequest) {
   const email = clean(body.email, 254);
   const whatsapp = clean(body.phone, 24);
   const service = clean(body.service, 80);
-  const message = clean(body.description, 3000);
+  const message = clean(body.description, 2800);
+  const segment = clean(body.segment, 100);
+  const validSegments = new Set<string>([...segments.map(([name]) => name), "Outro"]);
   const accepted = body.privacyAccepted === true;
 
   if (
@@ -81,8 +85,9 @@ export async function POST(request: NextRequest) {
           whatsapp.replace(/\D/g, "").length
         ))) ||
     !allowedServices.has(service) ||
+    (segment !== "" && !validSegments.has(segment)) ||
     message.length < 20 ||
-    message.length > 3000 ||
+    message.length > 2800 ||
     !accepted
   ) {
     return NextResponse.json(
@@ -127,9 +132,9 @@ export async function POST(request: NextRequest) {
           email,
           whatsapp: whatsapp || null,
           service,
-          message,
+          message: segment ? `Segmento: ${segment}\n\n${message}` : message,
           privacy_acknowledged: true,
-          privacy_notice_version: "2026-11-12",
+          privacy_notice_version: "2026-12-16",
         }),
         cache: "no-store",
         signal: AbortSignal.timeout(10000),

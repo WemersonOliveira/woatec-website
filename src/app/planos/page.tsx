@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro, ButtonLink } from "@/components/ui";
+import Image from "next/image";
 import { pricing, formatPrice } from "@/config/plans";
 export const metadata: Metadata = {
   title: "Planos",
@@ -12,19 +13,18 @@ export default function Plans() {
     <>
       <PageIntro
         label="FORMATOS DE CONTRATAÇÃO"
-        title="O formato certo para o seu momento."
+        title="Uma solução para cada necessidade."
       >
         Projetos com escopo definido ou serviços contínuos. Duas categorias
         independentes para diferentes necessidades.
       </PageIntro>
       <div className="container section-bottom">
         <p className="notice mb-12">
-          Valores de referência, sujeitos à definição de escopo. Entregas,
-          prazos e condições serão estabelecidos em proposta personalizada.
+          Valores de referência. O escopo e os custos de ferramentas de terceiros serão definidos na proposta comercial.
         </p>
         {[
           {
-            title: "Projetos fechados",
+            title: "Projetos de implantação",
             text: "Para uma entrega com escopo, etapas e conclusão definidos.",
             plans: pricing.projects,
             monthly: false,
@@ -47,7 +47,8 @@ export default function Plans() {
                   <p className="eyebrow">
                     {group.monthly ? "CONTINUIDADE" : "PROJETO"}
                   </p>
-                  <h3>{plan.name}</h3>
+                  <Image className="plan-art" src={`/images/visual/${plan.icon}.webp`} alt="" width={320} height={320} sizes="112px" />
+            <h3>{plan.name}</h3>
                   <div className="price">
                     {pricing.visible ? (
                       <>

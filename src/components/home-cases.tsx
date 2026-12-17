@@ -2,86 +2,73 @@ import Image from "next/image";
 
 const cases = [
   {
-    number: "01",
-    type: "SITE INSTITUCIONAL",
-    title: "WOA Talk — Site Institucional",
-    description: "Apresentação institucional, organização de conteúdo e experiência digital para uma escola de idiomas.",
-    image: "/images/woatalk.png",
-    width: 1352,
-    height: 633,
-    cropTop: 79,
-    cropWidth: 1344,
-    community: "WOA Talk",
-    communityDescription: "Avisos, conteúdos e acesso",
-    href: "https://woatalk.com",
-    link: "Visitar o site",
+    type: "PLATAFORMA COMERCIAL DE IDIOMAS",
+    title: "Aulas ao Vivo",
+    description: "Experiência digital para a WOA Talk, com aulas demonstrativas, apresentação dos planos de conversação, comparação de ofertas e links de contratação.",
+    image: "/images/aulas-ao-vivo.webp",
+    href: "https://www.woatalk.com.br/aulasaovivo",
+    link: "Conhecer o projeto",
+    theme: "live",
   },
   {
-    number: "02",
     type: "CAMPANHA DIGITAL",
-    title: "Black November — Campanha Digital",
-    description: "Página promocional com apresentação da campanha Black November e informações de inscrição.",
+    title: "Black November 2026",
+    description: "Landing pages, captação de leads e integração de ferramentas para uma campanha comercial da WOA Talk.",
     image: "/images/blacknovember.png",
-    width: 1313,
-    height: 589,
-    cropTop: 78,
-    cropWidth: 1313,
-    community: "Black November",
-    communityDescription: "Aulas, avisos e acesso",
     href: "https://woatalk.com.br/blacknovember",
     link: "Conhecer a campanha",
+    theme: "campaign",
+  },
+  {
+    type: "EXPERIÊNCIA EDUCACIONAL",
+    title: "Super Aulas",
+    description: "Catálogo de aulas especiais com vídeos, materiais em PDF e acesso aos planos de conversação da WOA Talk.",
+    image: "/images/superaulas.webp",
+    href: "https://www.woatalk.com.br/superaulas",
+    link: "Explorar as aulas",
+    theme: "lessons",
   },
 ] as const;
+
+type Project = (typeof cases)[number];
+
+function DevicePreview({ project }: { project: Project }) {
+  return (
+    <figure className={`woa-device-scene woa-device-${project.theme}`}>
+      <div className="woa-device-laptop" aria-hidden="true">
+        <div className="woa-device-screen">
+          <Image src={project.image} alt="" fill sizes="(max-width: 900px) 65vw, 40vw" />
+        </div>
+        <span className="woa-device-base" />
+      </div>
+      <div className="woa-device-tablet" aria-hidden="true">
+        <div className="woa-device-screen">
+          <Image src={project.image} alt="" fill sizes="(max-width: 900px) 32vw, 18vw" />
+        </div>
+      </div>
+      <div className="woa-device-phone" aria-hidden="true">
+        <div className="woa-device-screen">
+          <Image src={project.image} alt="" fill sizes="100px" />
+        </div>
+      </div>
+      <figcaption className="sr-only">Captura real de {project.title}, em montagem ilustrativa de notebook, tablet e celular.</figcaption>
+    </figure>
+  );
+}
 
 export function HomeCases() {
   return (
     <div className="woa-cases-grid">
-      {cases.map((project) => (
-        <article className="woa-case-card" key={project.number}>
-          <div className="woa-case-media">
-            {/* Recorte apenas visual: exclui o navegador e a barra de rolagem. */}
-            <div className="woa-case-crop" style={{ aspectRatio: `${project.cropWidth} / ${project.height - project.cropTop}` }}>
-              <Image
-                src={project.image}
-                alt={`Captura real: ${project.title}`}
-                width={project.width}
-                height={project.height}
-                sizes="(max-width: 900px) 90vw, 43vw"
-                className="woa-case-screenshot"
-                style={{ width: `${project.width / project.cropWidth * 100}%`, top: `${-project.cropTop / (project.height - project.cropTop) * 100}%` }}
-              />
-            </div>
-            <figure className="woa-community-preview">
-              <div className="woa-community-phone" aria-hidden="true">
-                <span className="woa-community-speaker" />
-                <div className="woa-community-screen">
-                  <div className="woa-community-platform">
-                    <span>WhatsApp</span><span>⋮</span>
-                  </div>
-                  <div className="woa-community-details">
-                    <span className="woa-community-avatar">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                        <path d="M20 11.5a8 8 0 0 1-12 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" />
-                        <path d="M8 8c1 4 3 6 7 7l1-2-3-1-1 1-1-1 1-1-2-3H8Z" />
-                      </svg>
-                    </span>
-                    <strong>{project.community}</strong>
-                    <span className="woa-community-label">Comunidade</span>
-                    <span className="woa-community-note">{project.communityDescription}</span>
-                    <span className="woa-community-access">Acessar conteúdo</span>
-                    <span className="woa-community-disclaimer">Preview ilustrativo</span>
-                  </div>
-                </div>
-              </div>
-              <figcaption className="sr-only">Comunidade {project.community} no WhatsApp. {project.communityDescription}. Preview ilustrativo, sem interação.</figcaption>
-            </figure>
-          </div>
+      {cases.map((project, index) => (
+        <article className={`woa-case-card${index === 0 ? " woa-case-featured" : ""}`} key={project.theme}>
+          <DevicePreview project={project} />
           <div className="woa-case-info">
-            <p className="eyebrow">{project.number} — {project.type}</p>
+            <p className="eyebrow">{index === 0 ? "PROJETO EM DESTAQUE" : project.type}</p>
             <h3>{project.title}</h3>
+            {index === 0 && <p className="woa-case-type">{project.type}</p>}
             <p>{project.description}</p>
-            <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">
-              {project.link} <span aria-hidden="true">↗</span>
+            <a className="button button-primary" href={project.href} target="_blank" rel="noopener noreferrer">
+              {project.link}<span aria-hidden="true">↗</span>
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
           </div>

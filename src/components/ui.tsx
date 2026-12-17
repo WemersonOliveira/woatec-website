@@ -64,42 +64,16 @@ export function SpecialtyCards({ detailed = false }: { detailed?: boolean }) {
         <article
           className="specialty-card"
           key={item.number}
-          id={
-            detailed
-              ? ["tecnologia", "marketing", "comunicacao"][
-                  Number(item.number) - 1
-                ]
-              : undefined
-          }
+          id={detailed ? item.id : undefined}
         >
           <div className="card-top">
-            <span className="service-icon" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                focusable="false"
-              >
-                {item.number === "01" ? (
-                  <>
-                    <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18" />
-                  </>
-                ) : item.number === "02" ? (
-                  <>
-                    <path d="M4 20h16M6 16v-4m6 4V8m6 8V4M4 8l6-5 5 2 5-3" />
-                  </>
-                ) : (
-                  <>
-                    <path d="M4 5h16v12H9l-5 4V5Z" />
-                    <path d="M8 9h8m-8 4h5" />
-                  </>
-                )}
-              </svg>
-            </span>
-            <span>{item.number} /</span>
+            <Image
+              src={`/images/visual/solucao-${item.id}.webp`}
+              alt=""
+              width={360}
+              height={360}
+              sizes="180px"
+            />
           </div>
           <h3>{item.title}</h3>
           <p>{item.description}</p>
@@ -111,7 +85,7 @@ export function SpecialtyCards({ detailed = false }: { detailed?: boolean }) {
             </ul>
           </div>
           {!detailed && (
-            <Link className="text-link" href="/solucoes">
+            <Link className="text-link" href={`/solucoes#${item.id}`}>
               Explorar soluções <span aria-hidden="true">→</span>
             </Link>
           )}
@@ -153,11 +127,9 @@ export function ContactCTA() {
       <div className="contact-cta">
         <div>
           <p className="eyebrow">O PRÓXIMO PASSO</p>
-          <h2>Vamos construir o próximo passo do seu negócio?</h2>
+          <h2>Vamos transformar seu negócio com tecnologia?</h2>
           <p className="cta-description">
-            Conte sua ideia, seus desafios e seus objetivos. Vamos entender sua
-            necessidade e explorar a solução digital mais adequada para o seu
-            projeto.
+            Conte quais desafios sua empresa deseja resolver. Nossa equipe avaliará sua necessidade e apresentará uma solução adequada.
           </p>
         </div>
         <div className="cta-actions">

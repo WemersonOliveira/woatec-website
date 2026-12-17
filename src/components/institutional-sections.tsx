@@ -67,7 +67,7 @@ export function InstagramSection() {
           </h2>
           <p>
             Acompanhe nossos conteúdos, bastidores, novidades e a evolução dos
-            projetos que conectam tecnologia, estratégia e comunicação.
+            projetos de tecnologia, inteligência artificial e automação.
           </p>
         </div>
         <article className="instagram-card">
@@ -82,7 +82,7 @@ export function InstagramSection() {
             <span className="social-platform">INSTAGRAM</span>
           </div>
           <p>
-            Tecnologia, estratégia e comunicação. Um espaço para acompanhar a
+            Tecnologia, IA e automação. Um espaço para acompanhar a
             WOA TEC mais de perto.
           </p>
           <div className="instagram-action">

@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { segments, serviceOptions } from "@/config/site";
 
-type Fields = "name" | "company" | "email" | "phone" | "service" | "description";
-const initial = { name: "", company: "", email: "", phone: "", service: "", description: "" };
+type Fields = "name" | "company" | "email" | "phone" | "service" | "segment" | "description";
+const initial = { name: "", company: "", email: "", phone: "", service: "", segment: "", description: "" };
 
 export function ContactForm({ plan }: { plan?: string }) {
   const [values, setValues] = useState(initial);
@@ -70,11 +71,16 @@ export function ContactForm({ plan }: { plan?: string }) {
         <div><label htmlFor="company">Empresa ou instituição</label><input {...props("company")} autoComplete="organization" maxLength={160} placeholder="Nome da organização" /></div>
         <div><label htmlFor="email">E-mail *</label><input {...props("email")} type="email" autoComplete="email" required maxLength={254} placeholder="voce@empresa.com.br" />{error("email")}</div>
         <div><label htmlFor="phone">WhatsApp</label><input {...props("phone")} type="tel" autoComplete="tel" maxLength={24} placeholder="(00) 00000-0000" />{error("phone")}</div>
-        <div className="full"><label htmlFor="service">Tipo de serviço *</label><select {...props("service")} required>
+        <div className="full"><label htmlFor="segment">Segmento empresarial</label><select {...props("segment")}>
           <option value="">Selecione uma opção</option>
-          <option>Tecnologia e Engenharia Digital</option><option>Marketing Digital e Performance</option><option>Comunicação e Social Media</option><option>Solução integrada</option><option>Preciso de orientação</option>
+          {segments.map(([name]) => <option key={name}>{name}</option>)}
+          <option>Outro</option>
+        </select>{error("segment")}</div>
+        <div className="full"><label htmlFor="service">Qual solução procura? *</label><select {...props("service")} required>
+          <option value="">Selecione uma opção</option>
+          {serviceOptions.map((service) => <option key={service}>{service}</option>)}
         </select>{error("service")}</div>
-        <div className="full"><label htmlFor="description">Descrição do projeto *</label><textarea {...props("description")} rows={5} required minLength={20} maxLength={3000} placeholder="Conte sobre sua ideia, seus objetivos e suas necessidades." />{error("description")}</div>
+        <div className="full"><label htmlFor="description">Descrição do projeto *</label><textarea {...props("description")} rows={5} required minLength={20} maxLength={2800} placeholder="Conte sobre sua ideia, seus objetivos e suas necessidades." />{error("description")}</div>
       </div>
       <div style={{ position: "absolute", left: "-10000px" }} aria-hidden="true">
         <label htmlFor="website">Site</label><input tabIndex={-1} autoComplete="off" id="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
@@ -84,7 +90,7 @@ export function ContactForm({ plan }: { plan?: string }) {
         <span>Li as informações de tratamento dos dados na <Link href="/privacidade">Política de Privacidade</Link> e estou ciente do uso para responder à minha solicitação. *</span>
       </label>
       <button disabled={busy} type="submit" className="button button-primary mt-7">
-        {busy ? "Enviando..." : "Enviar solicitação"} <span aria-hidden="true">↗</span>
+        {busy ? "Enviando..." : "Solicitar proposta"} <span aria-hidden="true">↗</span>
       </button>
       <p role="status" aria-live="polite" className="form-status">{status}</p>
     </form>

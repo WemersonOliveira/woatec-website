@@ -116,13 +116,15 @@ export function MetaConsent() {
       <button
         type="button"
         className={styles.preferencesButton}
-        onClick={() => setPreferencesOpen(true)}
+        onClick={() => setPreferencesOpen((open) => !open)}
+        aria-expanded={preferencesOpen}
+        aria-controls={preferencesOpen ? "advertising-preferences" : undefined}
         aria-label="Revisar preferências de cookies de publicidade"
       >
         Cookies de publicidade
       </button>
-      {(choice === null || preferencesOpen) && (
-        <section className={styles.panel} role="region" aria-label="Preferências de publicidade">
+      {preferencesOpen && (
+        <section id="advertising-preferences" className={styles.panel} role="region" aria-label="Preferências de publicidade">
           <h2>Suas escolhas de privacidade</h2>
           <p>
             Podemos usar o Meta Pixel para medir visitas e avaliar anúncios da WOA TEC.
@@ -141,11 +143,9 @@ export function MetaConsent() {
             <button type="button" onClick={() => decide("accepted")} className={styles.accept}>
               Aceitar publicidade
             </button>
-            {preferencesOpen && choice !== null && (
-              <button type="button" onClick={() => setPreferencesOpen(false)} className={styles.close}>
-                Fechar
-              </button>
-            )}
+            <button type="button" onClick={() => setPreferencesOpen(false)} className={styles.close}>
+              Fechar
+            </button>
           </div>
         </section>
       )}
