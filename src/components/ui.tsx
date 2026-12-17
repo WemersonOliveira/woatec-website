@@ -1,3 +1,4 @@
+import { ArrowIcon } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { site, specialties, getWhatsAppUrl } from "@/config/site";
@@ -32,7 +33,7 @@ export function ButtonLink({
       className={`button ${secondary ? "button-secondary" : "button-primary"}`}
     >
       {children}
-      <span aria-hidden="true">↗</span>
+      <ArrowIcon />
     </Link>
   );
 }
@@ -86,7 +87,7 @@ export function SpecialtyCards({ detailed = false }: { detailed?: boolean }) {
           </div>
           {!detailed && (
             <Link className="text-link" href={`/solucoes#${item.id}`}>
-              Explorar soluções <span aria-hidden="true">→</span>
+              Explorar soluções <ArrowIcon right />
             </Link>
           )}
         </article>
@@ -113,7 +114,7 @@ export function ProjectCards() {
           </div>
           <div className="project-caption">
             <h3>{title}</h3>
-            <span aria-hidden="true">↗</span>
+            <ArrowIcon />
           </div>
           <p>Apresentação disponível após seleção e autorização do material.</p>
         </article>
@@ -153,7 +154,7 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
     >
-      {label} <span aria-hidden="true">↗</span>
+      {label} <ArrowIcon />
       <span className="sr-only"> (abre em nova aba)</span>
     </a>
   ) : (

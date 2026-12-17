@@ -1,3 +1,4 @@
+import { ArrowIcon } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -117,7 +118,7 @@ export default function Home() {
               <h2>Tecnologia aplicada a resultados reais.</h2>
             </div>
             <Link className="text-link" href="/projetos">
-              Conhecer o portfólio <span aria-hidden="true">↗</span>
+              Conhecer o portfólio <ArrowIcon />
             </Link>
           </div>
           <HomeCases />
@@ -138,7 +139,7 @@ export default function Home() {
               Transformamos desafios digitais em soluções integradas, com arquitetura e implantação dimensionadas para cada negócio.
             </p>
             <Link href="/sobre" className="woa-eagle-link">
-              Conheça a WOA TEC <span aria-hidden="true">↗</span>
+              Conheça a WOA TEC <ArrowIcon />
             </Link>
           </div>
           <div className="woa-eagle-art">

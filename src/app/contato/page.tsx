@@ -1,3 +1,4 @@
+import { ArrowIcon } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro, WhatsAppButton } from "@/components/ui";
@@ -39,7 +40,7 @@ export default async function Contact({
           <div className="aside-divider" />
           <WhatsAppButton />
           <Link className="text-link mt-8" href="/privacidade">
-            Informações de privacidade →
+            Informações de privacidade <ArrowIcon right />
           </Link>
         </aside>
       </section>

@@ -1,3 +1,4 @@
+import { ArrowIcon, InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import Link from "next/link";
 import { Logo } from "@/components/ui";
 import { getInstagramProfile, getWhatsAppUrl, navigation, specialties } from "@/config/site";
@@ -30,11 +31,12 @@ export function Footer() {
               <Link key={item.id} href={`/solucoes#${item.id}`}>{item.title}</Link>
             ))}
           </nav>
-          <div className="footer-column">
+          <div className="footer-column footer-social">
             <h2>Presença digital</h2>
             {instagram ? (
               <a href={instagram.url} target="_blank" rel="noopener noreferrer">
-                Instagram <span aria-hidden="true">↗</span>
+                <span className="social-mark"><InstagramIcon /></span>
+                Instagram <ArrowIcon />
                 <span className="sr-only"> (abre em nova aba)</span>
               </a>
             ) : (
@@ -46,7 +48,8 @@ export function Footer() {
             )}
             {whatsapp ? (
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                WhatsApp <span aria-hidden="true">↗</span>
+                <span className="social-mark"><WhatsAppIcon /></span>
+                WhatsApp <ArrowIcon />
                 <span className="sr-only"> (abre em nova aba)</span>
               </a>
             ) : (
@@ -57,7 +60,7 @@ export function Footer() {
               </p>
             )}
             <Link href="/contato">
-              Solicitar uma proposta <span aria-hidden="true">↗</span>
+              Solicitar uma proposta <ArrowIcon />
             </Link>
           </div>
         </div>

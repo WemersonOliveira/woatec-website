@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowIcon } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type MouseEvent } from "react";
@@ -38,7 +39,7 @@ export function Diagnostic({ plan }: { plan?: string }) {
             Para incluir o plano na resposta, mencione o nome no primeiro campo.</p>}
           <a href={formUrl} target="_blank" rel="noopener noreferrer"
              className={styles.start} onClick={start}>
-            {started ? "Reabrir diagnóstico" : "Começar diagnóstico"} <span aria-hidden="true">↗</span>
+            {started ? "Reabrir diagnóstico" : "Começar diagnóstico"} <ArrowIcon />
           </a>
           <p className={styles.note}>8 perguntas no Google Forms · <Link href="/privacidade">Privacidade</Link></p>
         </div>
@@ -49,7 +50,7 @@ export function Diagnostic({ plan }: { plan?: string }) {
       <dialog ref={dialog} aria-label={title} className={styles.dialog}>
         <div className={styles.toolbar}>
           <strong>WOA TEC</strong>
-          <a href={formUrl} target="_blank" rel="noopener noreferrer">Abrir em outra aba ↗</a>
+          <a href={formUrl} target="_blank" rel="noopener noreferrer">Abrir em outra aba <ArrowIcon /></a>
           <button type="button" onClick={() => dialog.current?.close()}>Fechar ×</button>
         </div>
         {started && <iframe title={title} src={formUrl + "?embedded=true"} referrerPolicy="no-referrer" />}

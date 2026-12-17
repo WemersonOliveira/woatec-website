@@ -1,3 +1,4 @@
+import { ArrowIcon } from "@/components/icons";
 import Image from "next/image";
 
 const cases = [
@@ -68,7 +69,7 @@ export function HomeCases() {
             {index === 0 && <p className="woa-case-type">{project.type}</p>}
             <p>{project.description}</p>
             <a className="button button-primary" href={project.href} target="_blank" rel="noopener noreferrer">
-              {project.link}<span aria-hidden="true">↗</span>
+              {project.link}<ArrowIcon />
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
           </div>

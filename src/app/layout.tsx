@@ -1,3 +1,4 @@
+import { ArrowIcon } from "@/components/icons";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import Link from "next/link";
@@ -43,7 +44,7 @@ export default function RootLayout({
             <Logo priority />
             <Navigation />
             <Link className="header-cta" href="/contato">
-              Vamos conversar <span aria-hidden="true">↗</span>
+              Vamos conversar <ArrowIcon />
             </Link>
           </div>
         </header>

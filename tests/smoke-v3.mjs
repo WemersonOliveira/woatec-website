@@ -8,6 +8,14 @@ async function page(path, checks) {
   assert.equal(response.status, 200, path);
   const html = await response.text();
   for (const check of checks) assert.ok(html.includes(check), path + ": " + check);
+  assert.doesNotMatch(html, /[↗→]/u, path + ": use SVG arrows");
+  assert.match(html, /<svg class="link-arrow"/);
+  assert.equal((html.match(/class="social-mark"/g) ?? []).length, 2);
+  if (path === "/") {
+    assert.ok(html.includes('id="presenca-digital"'));
+    assert.ok(html.includes('class="instagram-topics"'));
+    assert.ok(html.includes("https://www.instagram.com/woatec/"));
+  }
   if (path === "/" || path.startsWith("/contato")) {
     assert.ok(html.includes("https://docs.google.com/forms/d/e/1FAIpQLSc48ZxTniRGYpkGBQBCAIs3yQCd4cr-Mf1AvnQg6JFyQ4ieDg/viewform"));
     assert.ok(html.includes("Começar diagnóstico"));
