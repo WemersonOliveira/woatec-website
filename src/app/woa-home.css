@@ -290,3 +290,47 @@
   .project-steps h3 {font-size:1rem}
   .project-steps p {font-size:.86rem}
 }
+
+/* Mesmo portfólio, com mais espaço para cada projeto no tablet. */
+@media(max-width:1160px) {
+  .woa-cases-grid {grid-template-columns:minmax(0,1fr);gap:18px}
+  .woa-case-card {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .woa-case-info .button {min-height:46px;font-size:.9rem}
+}
+@media(max-width:900px) {
+  .woa-home-hero {gap:14px;padding-block:32px 12px;grid-template-columns:minmax(0,1fr)}
+  .woa-home-hero h1 {font-size:clamp(2.1rem,7vw,3.55rem);text-wrap:balance}
+  .woa-home-hero .lead {max-width:62ch;margin-top:16px;line-height:1.6;color:#d8e7f5}
+  .woa-home-hero .hero-actions {margin-top:20px}
+  .woa-home-hero .hero-audience {margin-top:16px;padding-top:12px}
+  .woa-hero-art {aspect-ratio:1.62;max-width:490px}
+  .woa-hero-caption {bottom:0}
+  .woa-eagle-grid {padding-block:38px 18px}
+  .woa-eagle-art {margin-inline:auto;max-width:480px}
+  .woa-tech-art {max-width:460px}
+}
+@media(max-width:620px) {
+  .woa-home-hero {padding-block:24px 8px;gap:10px}
+  .woa-home-hero h1 {font-size:clamp(2rem,9vw,2.7rem);line-height:1.1}
+  .woa-home-hero .eyebrow {font-size:clamp(.54rem,2.35vw,.68rem);letter-spacing:.09em;margin-bottom:16px}
+  .woa-home-hero .hero-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .woa-home-hero .hero-actions .button {max-width:none;width:100%;padding-block:12px}
+  .woa-hero-caption {display:none}
+  .woa-hero-art {aspect-ratio:1.78}
+  .woa-eagle-copy h2 {font-size:clamp(1.7rem,7.5vw,2.1rem)}
+  .woa-case-card {grid-template-columns:minmax(0,1fr)}
+  .woa-case-info {padding:16px 18px 20px;gap:10px}
+  .woa-case-info .button {width:100%}
+  .woa-case-featured .woa-case-info h3 {font-size:1.8rem}
+  .woa-device-scene {width:100%;max-width:420px;margin:auto;aspect-ratio:1.5}
+  .woa-tech-copy .lead,.woa-eagle-copy > p:not(.eyebrow) {line-height:1.62}
+  .project-steps li {min-width:0}
+  .technology-list li {min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:360px) {
+  .step-art {width:64px;height:64px}
+  .project-steps li:not(:last-child)::before {left:31px}
+  .project-steps {padding-inline:12px}
+  .project-steps li {gap:12px}
+  .project-steps h3 {font-size:.94rem}
+}
