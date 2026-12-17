@@ -8,9 +8,14 @@ async function page(path, checks) {
   assert.equal(response.status, 200, path);
   const html = await response.text();
   for (const check of checks) assert.ok(html.includes(check), path + ": " + check);
+  if (path === "/" || path.startsWith("/contato")) {
+    assert.ok(html.includes("https://docs.google.com/forms/d/e/1FAIpQLSc48ZxTniRGYpkGBQBCAIs3yQCd4cr-Mf1AvnQg6JFyQ4ieDg/viewform"));
+    assert.ok(html.includes("Começar diagnóstico"));
+    assert.ok(!html.includes("<form") && !html.includes("<iframe"), "No duplicate form or eager embed");
+  }
   passed++;
 }
-await page("/", ["Tecnologia inteligente para", "transformar negócios.", "WOA CRM", "WOA AI Assistant", "WOA Cloud", "WOA Business Automation", "WOA Digital Presence", "Segmento empresarial", "Black November 2026", "Super Aulas", "Aulas ao Vivo", "tecnologias-integradas.webp", "aguia-woatec.png"]);
+await page("/", ["Tecnologia inteligente para", "transformar negócios.", "WOA CRM", "WOA AI Assistant", "WOA Cloud", "WOA Business Automation", "WOA Digital Presence", "Diagnóstico Digital e Comercial", "Black November 2026", "Super Aulas", "Aulas ao Vivo", "tecnologias-integradas.webp", "aguia-woatec.png"]);
 await page("/solucoes", ["Cinco soluções", 'id="crm"', 'id="ia"', 'id="cloud"', 'id="automacao"', 'id="presenca"']);
 await page("/sobre", ["Tecnologia e inteligência para empresas evoluírem"]);
 await page("/projetos", ["Black November 2026", "Super Aulas", "Aulas ao Vivo", "Captura real", "PROJETO EM DESTAQUE"]);

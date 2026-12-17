@@ -6,7 +6,7 @@ import { site, process, segments } from "@/config/site";
 import { DigitalGlobe } from "@/components/digital-globe";
 import { InstagramSection } from "@/components/institutional-sections";
 import { CommercialPlans } from "@/components/commercial-plans";
-import { ContactForm } from "@/components/contact-form";
+import { Diagnostic } from "@/components/diagnostic";
 import { HomeCases } from "@/components/home-cases";
 import "./woa-home.css";
 
@@ -37,7 +37,7 @@ export default function Home() {
               Integramos CRM, inteligência artificial, Cloud e automação para ajudar empresas a otimizar operações, conquistar clientes e crescer.
             </p>
             <div className="hero-actions">
-              <ButtonLink href="/contato">Solicitar uma proposta</ButtonLink>
+              <ButtonLink href="#contato">Fazer diagnóstico</ButtonLink>
               <ButtonLink href="/solucoes" secondary>
                 Conhecer nossas soluções
               </ButtonLink>
@@ -187,9 +187,7 @@ export default function Home() {
       </section>
       <CommercialPlans />
       <section className="section container" id="contato">
-        <h2>Vamos transformar seu negócio com tecnologia?</h2>
-        <p className="lead mt-4 mb-8">Conte quais desafios sua empresa deseja resolver.</p>
-        <ContactForm />
+        <Diagnostic />
       </section>
       <InstagramSection />
       <ContactCTA />
