@@ -5,6 +5,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { groups, labels, limits, multi, issue, steps, displayLabels, priorityHints, chooseOption, type Answers } from "@/config/diagnostic";
 import { InstagramIcon } from "@/components/icons";
 import styles from "./diagnostic.module.css";
+import { trackConfirmedDiagnosticLead } from "@/lib/meta-pixel";
 
 const titles=["Contato e presença digital","Perfil da empresa","Ferramentas e prioridades","Prazo e reunião"];
 const sectionHints=["Como podemos entrar em contato?","Conte um pouco sobre a sua operação.","Vamos entender suas ferramentas e identificar o primeiro passo.","Diga quando e como prefere conversar."];
@@ -48,6 +49,7 @@ export function Diagnostic({plan}:{plan?:string}){
       if(response.status!==201 || data.ok!==true){
         setError(data.error||"Envio não confirmado. Tente novamente.");return;
       }
+      trackConfirmedDiagnosticLead(id.current,response.status,data.ok);
       set({});finish(true);go(-1);
     } catch {setError("Não conseguimos confirmar o envio. Confira sua conexão e tente novamente.");}
     finally {setBusy(false);sending.current=false;}

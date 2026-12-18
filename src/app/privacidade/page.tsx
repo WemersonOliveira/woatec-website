@@ -149,7 +149,7 @@ export default function Privacy() {
         <h2>9. Cookies de publicidade e Meta Pixel</h2>
         <p>
           A WOA TEC utiliza o Meta Pixel (identificador 2168410580211263)
-          para medir visitas às páginas institucionais e avaliar campanhas
+          para medir visitas às páginas institucionais, diagnósticos concluídos e avaliar campanhas
           de publicidade. O rastreador só é carregado quando você escolhe
           &quot;Aceitar publicidade&quot;. Recusar não impede a navegação ou
           a solicitação de informações pelos canais disponíveis.
@@ -158,11 +158,15 @@ export default function Privacy() {
           A Meta poderá receber dados técnicos relacionados à navegação, como
           endereço da página, endereço IP, informações do navegador e
           identificadores de cookies. A integração atual registra eventos de
-          visualização de página (PageView); não transmite ao Pixel os campos
-          do diagnóstico e não realiza correspondência avançada.
+          visualização de página (PageView) e de diagnóstico registrado com sucesso
+          (Lead), quando a publicidade está autorizada. O evento de conversão
+          contém apenas um rótulo institucional da WOA TEC, sem as respostas
+          ou dados de contato do diagnóstico. O mesmo identificador de Pixel
+          é utilizado temporariamente pela WOA TEC e pela WOA Talk.
         </p>
         <p>
-          Sua escolha de publicidade é guardada neste navegador. Use o botão
+          Sua escolha de publicidade é guardada neste navegador. Após a inclusão
+          do evento de conversão, a preferência anterior precisa ser renovada. Use o botão
           &quot;Cookies de publicidade&quot; para revisar a preferência ou
           retirar o consentimento. A revogação interrompe novos disparos
           autorizados pelo site e tenta remover cookies da Meta acessíveis
