@@ -1,21 +1,8 @@
-
 import { NextRequest, NextResponse } from "next/server";
-import { segments, serviceOptions } from "@/config/site";
+import { issue, multi, steps, type Answers } from "@/config/diagnostic";
+import { pricing } from "@/config/plans";
 
 export const runtime = "nodejs";
-
-const allowedServices = new Set([
-  ...serviceOptions,
-  "Tecnologia e Engenharia Digital",
-  "Marketing Digital e Performance",
-  "Comunicação e Social Media",
-  "Solução integrada",
-  "Preciso de orientação",
-]);
-
-const clean = (value: unknown, limit: number) =>
-  typeof value === "string" ? value.trim().slice(0, limit + 1) : "";
-
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
 
@@ -57,111 +44,36 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Honeypot
-  if (clean(body.website, 200)) {
-    return NextResponse.json({ ok: true }, { status: 200 });
+  const bad = () => NextResponse.json({error:"Revise as respostas do diagnóstico."},{status:400});
+  if (body.website || typeof body.id !== "string" || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(body.id)) return bad();
+  const answers = body as Answers;
+  const plan = body.plan ?? null;
+  if (plan!==null && ![...pricing.projects,...pricing.monthly].some(p=>p.name===plan)) return bad();
+  const row:Record<string,unknown>={id:body.id,plan,privacy_notice_version:"2026-12-17"};
+  for (const key of steps.flat()) {
+    if (issue(answers,key)) return bad();
+    const value=answers[key];
+    if(key==="privacy") row.privacy_acknowledged=true;
+    else if(multi(key)) row[key]=value;
+    else if(key==="channels") row[key]=typeof value==="string" && value.trim() ? value.trim() : "Não informado";
+    else if(key==="whatsapp") row[key]=String(value).replace(/\D/g,"");
+    else row[key]=value==="Outro" && ["timeline","meeting","segment"].includes(key)
+      ? "Outro: "+String(answers[key+"Other"]).trim() : String(value).trim();
   }
-
-  const name = clean(body.name, 120);
-  const company = clean(body.company, 160);
-  const email = clean(body.email, 254);
-  const whatsapp = clean(body.phone, 24);
-  const service = clean(body.service, 80);
-  const message = clean(body.description, 2800);
-  const segment = clean(body.segment, 100);
-  const validSegments = new Set<string>([...segments.map(([name]) => name), "Outro"]);
-  const accepted = body.privacyAccepted === true;
-
-  if (
-    name.length < 2 ||
-    name.length > 120 ||
-    company.length > 160 ||
-    email.length > 254 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    whatsapp.length > 24 ||
-    (whatsapp.length > 0 &&
-      (!/^\+?[\d\s().-]+$/.test(whatsapp) ||
-        ![10, 11, 12, 13, 14, 15].includes(
-          whatsapp.replace(/\D/g, "").length
-        ))) ||
-    !allowedServices.has(service) ||
-    (segment !== "" && !validSegments.has(segment)) ||
-    message.length < 20 ||
-    message.length > 2800 ||
-    !accepted
-  ) {
-    return NextResponse.json(
-      {
-        error:
-          "Confira os campos obrigatórios e a ciência da política de privacidade.",
-      },
-      { status: 400 }
-    );
-  }
-
-  const url = process.env.SUPABASE_URL;
-  const secret = process.env.SUPABASE_SECRET_KEY;
-
-  if (
-    !url ||
-    !secret ||
-    !/^https:\/\/[^/]+$/.test(url.replace(/\/$/, ""))
-  ) {
-    console.error("WOA TEC: variáveis do Supabase ausentes ou inválidas.");
-
-    return NextResponse.json(
-      { error: "Envio temporariamente indisponível." },
-      { status: 503 }
-    );
-  }
-
+  const url=process.env.SUPABASE_URL?.replace(/\/$/,"");
+  const secret=process.env.SUPABASE_SECRET_KEY;
+  const unavailable=()=>NextResponse.json({error:"Serviço indisponível. Tente novamente em instantes."},{status:503});
+  if (url!=="https://naqylalmgcadutodoliv.supabase.co" || !secret) return unavailable();
   try {
-    const response = await fetch(
-      `${url.replace(/\/$/, "")}/rest/v1/woatec_contacts`,
-      {
-        method: "POST",
-        headers: {
-          apikey: secret,
-          Authorization: `Bearer ${secret}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify({
-          name,
-          company: company || null,
-          email,
-          whatsapp: whatsapp || null,
-          service,
-          message: segment ? `Segmento: ${segment}\n\n${message}` : message,
-          privacy_acknowledged: true,
-          privacy_notice_version: "2026-12-16",
-        }),
-        cache: "no-store",
-        signal: AbortSignal.timeout(10000),
-      }
-    );
-
-    if (!response.ok) {
-      const errorDetails = await response.text();
-
-      console.error("WOA TEC: erro ao gravar contato.", {
-        status: response.status,
-        details: errorDetails.slice(0, 1000),
-      });
-
-      return NextResponse.json(
-        { error: "Não foi possível enviar agora. Tente novamente." },
-        { status: 502 }
-      );
+    const response=await fetch(url+"/rest/v1/woatec_diagnostics",{
+      method:"POST", headers:{apikey:secret,"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify(row),cache:"no-store",signal:AbortSignal.timeout(10000),redirect:"error"
+    });
+    if(response.status===409) return NextResponse.json({error:"Envio já registrado. Confira antes de reenviar."},{status:409});
+    if(response.status!==201){
+      console.error("Falha no diagnóstico",response.status);
+      return NextResponse.json({error:"Não foi possível salvar. Tente novamente."},{status:502});
     }
-
-    return NextResponse.json({ ok: true }, { status: 201 });
-  } catch (error) {
-    console.error("WOA TEC: falha na comunicação com Supabase.", error);
-
-    return NextResponse.json(
-      { error: "Serviço indisponível. Tente novamente." },
-      { status: 503 }
-    );
-  }
+    return NextResponse.json({ok:true},{status:201});
+  } catch { return unavailable(); }
 }

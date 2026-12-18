@@ -17,9 +17,8 @@ async function page(path, checks) {
     assert.ok(html.includes("https://www.instagram.com/woatec/"));
   }
   if (path === "/" || path.startsWith("/contato")) {
-    assert.ok(html.includes("https://docs.google.com/forms/d/e/1FAIpQLSc48ZxTniRGYpkGBQBCAIs3yQCd4cr-Mf1AvnQg6JFyQ4ieDg/viewform"));
+    assert.doesNotMatch(html,/docs\.google\.com\/forms|<iframe/);
     assert.ok(html.includes("Começar diagnóstico"));
-    assert.ok(!html.includes("<form") && !html.includes("<iframe"), "No duplicate form or eager embed");
   }
   passed++;
 }
@@ -33,11 +32,10 @@ await page("/privacidade", ["segmento empresarial"]);
 const post = (body) => fetch(base + "/api/contato", {
   method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
 });
-const sample = { name: "Teste local", email: "test@example.invalid", description: "Solicitação fictícia exclusivamente para teste local.", service: "CRM e automação comercial", segment: "Empresas em geral", privacyAccepted: true };
-assert.equal((await post({...sample, privacyAccepted:false})).status,400); passed++;
-assert.equal((await post({...sample, service:"inválido"})).status,400); passed++;
-assert.equal((await post({...sample, segment:"inválido"})).status,400); passed++;
-assert.equal((await post({...sample,website:"bot"})).status,200); passed++;
-// Local env only: a valid payload must pass validation and safely report missing configuration.
-assert.equal((await post(sample)).status,503); passed++;
-console.log(`${passed} smoke tests passed`);
+assert.ok(["localhost","127.0.0.1"].includes(new URL(base).hostname));
+const sample={id:crypto.randomUUID(), name:"Teste local",company:"QA",email:"qa@example.invalid",whatsapp:"61999999999",channels:"Nenhum",segment:"Comércio ou varejo",operation:"De 6 a 15 pessoas",resources:["Site ou plataforma digital"],priorities:["Fazer um diagnóstico para identificar prioridades"],timeline:"Em 2 a 3 meses",meeting:"Preciso alinhar com a equipe primeiro",privacy:"yes"};
+for(const override of [{privacy:""},{id:"x"},{segment:"invalido"},{segment:"Outro"},{website:"bot"},{plan:"x"},{resources:[]},{resources:["Site ou plataforma digital","Ainda não temos uma estrutura digital organizada"]},{resources:["Apenas ferramentas básicas sem integração","Ainda não temos uma estrutura digital organizada"]},{priorities:["Fazer um diagnóstico para identificar prioridades","Integrar várias soluções em uma única estrutura"]},{priorities:["x"]},{email:"x"},{whatsapp:"abc"},{timeline:""},{meeting:""}]){
+  assert.equal((await post({...sample,...override})).status,400);passed++;
+}
+assert.equal((await post(sample)).status,503);passed++;
+console.log(passed,"smoke tests passed");

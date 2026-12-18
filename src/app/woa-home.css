@@ -334,3 +334,20 @@
   .project-steps li {gap:12px}
   .project-steps h3 {font-size:.94rem}
 }
+
+/* WTEC-3 — more readable process and technology labels on light panels. */
+.project-steps h3 {
+  color: #123d6b;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.project-steps p { color: #192e43; font-size: 1.0625rem; font-weight: 500; line-height: 1.65; }
+.technology-list li { color: #123d6b; font-weight: 750; }
+.technology-list li:last-child { font-size: .95rem; }
+.woa-case-info > p:not(.eyebrow) { font-size: 1rem; }
+@media (max-width: 540px) {
+  .project-steps h3 { font-size: 1.2rem; }
+  .project-steps p { font-size: 1rem; }
+  .technology-list li { font-size: .95rem; }
+}

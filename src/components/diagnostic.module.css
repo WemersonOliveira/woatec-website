@@ -46,16 +46,63 @@
   .summary {font-size:.95rem}
   .note {font-size:.78rem}
 }
-.dialog {
-  position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:18px;
-  width:min(850px,96vw);height:min(960px,94dvh);max-width:96vw;max-height:94dvh;
-  color:white;background:#f1f5fa;overflow:hidden;
+.wrap button{cursor:pointer}
+.form{border:1px solid #cedbe8;border-radius:24px;background:white;color:#102b45;overflow:hidden;box-shadow:0 16px 45px #12345915}
+.form header{padding:clamp(20px,5cqw,38px);background:linear-gradient(116deg,#081e38,#154872);color:#ffda8e}
+.form header p{font-size:.88rem;font-weight:650;color:#ffda8e}
+.form header h2{font-size:clamp(1.45rem,5cqw,2rem);line-height:1.2;color:white;margin:9px 0 18px}
+.form progress{display:block;width:100%;height:5px;border:0;accent-color:#ffd285;margin-bottom:8px}
+.form progress::-webkit-progress-bar{background:#ffffff40}
+.form progress::-webkit-progress-value{background:#ffd285}
+.form fieldset{min-width:0;margin:0;border:0}
+.form .body{padding:clamp(16px,5cqw,38px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.form label,.form legend{display:block;font-weight:650;line-height:1.45;font-size:1rem;color:#102b45}
+.form small{display:block;color:#455e73;font-size:.9rem;font-weight:400;margin:5px 0 12px}
+.form :is(input:not([type=radio],[type=checkbox]),textarea){display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #98aec1;background:#f8fbff;color:#102b45;border-radius:10px;font-weight:400;line-height:1.5;font-size:16px}
+.form .choice{display:flex;align-items:flex-start;gap:12px;margin:8px 0 0;padding:12px 14px;border:1px solid #d2dfea;border-radius:12px;cursor:pointer;font-weight:450}
+.choice:has(input:checked){background:#edf6ff;border-color:#256498}
+.choice input{flex:none;width:18px;height:18px;margin-top:3px;accent-color:#135582}
+.form a{color:#164f81;text-decoration:underline}
+.form :is(button,input,textarea,a):focus-visible{outline:3px solid #2478b8;outline-offset:2px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.actions button{width:auto;margin:0;min-height:46px;font-weight:650}
+.actions button:first-child{color:#164f81;padding:8px}
+.error{color:#972822;background:#fff1ed;padding:12px;border-radius:10px}
+@container (min-width:680px){.body>fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.body>fieldset :is(small,label:not(.choice)){grid-column:1/-1}}
+
+/* Visual language reused from the WOA TEC institutional page. */
+.form .stepHeader{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px 18px;align-items:center;background:radial-gradient(ellipse at 90% 25%,#285f87,transparent 60%),linear-gradient(116deg,#081e38,#154872)}
+.stepHeader h2{margin:5px 0 8px}
+.headerCopy{min-width:0}
+.subtitle{display:block;color:#deebf7;font-size:.92rem;line-height:1.5}
+.headerPlan{margin-top:8px}
+.stepArt{width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 6px 12px #0005)}
+.stepTrack{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.stepTrack span{height:5px;border-radius:20px;background:#ffffff3d}
+.stepTrack .activeStep{background:linear-gradient(90deg,#ffdf92,#e7ae4f)}
+.form .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.form .question legend{margin-bottom:9px;font-size:1.06rem}
+.form .question .choice{min-height:52px;align-items:center;transition:background .15s,border-color .15s,box-shadow .15s}
+.choice:hover{background:#f3f8fd;border-color:#a0b8ce}
+.form .visualChoice{min-height:70px;padding:10px 12px;gap:9px}
+.optionArt{width:36px;height:36px;object-fit:contain;flex:none}
+.form .choice small{font-size:.75rem;color:#496984;margin:4px 0 0}
+.form .channels{padding:15px;border:1px solid #d4e1ed;border-radius:12px;background:#f4f8fc}
+.channels label{display:flex;align-items:center;gap:9px}
+.socialIcon{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#dcebf9;color:#154872;flex:none}
+.socialIcon svg{width:16px;height:16px}
+.form .channels small{margin:7px 0 0}
+.form input::placeholder{color:#65798d}
+.form .choice:has(input:checked){box-shadow:inset 0 0 0 1px #256498;background:#edf6ff}
+@container (min-width:560px){
+ .form .contactBody{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .contactBody .channels,.contactBody .actions,.contactBody .error{grid-column:1/-1}
 }
-.dialog[open] {display:flex;flex-direction:column}
-.dialog::backdrop {background:#031328c9;backdrop-filter:blur(5px)}
-:global(html):has(.dialog[open]) {overflow:hidden}
-.toolbar {display:flex;align-items:center;gap:22px;background:#0c2947;padding:10px 18px;font-size:.94rem}
-.toolbar strong {color:#ffda8e;margin-right:auto;letter-spacing:.06em}
-.toolbar a {color:white;text-decoration:underline;text-underline-offset:4px}
-.toolbar button {border:1px solid #ffd889;border-radius:9px;color:#ffda8e;padding:8px 14px;min-height:44px;cursor:pointer}
-.dialog iframe {flex:1;width:100%;min-height:0;border:none;background:white}
+@container (max-width:420px){
+ .form .stepHeader{grid-template-columns:minmax(0,1fr) 62px;gap:8px}
+ .form .stepHeader h2{font-size:1.4rem}
+ .subtitle{font-size:.84rem}
+ .form .visualChoice{padding:10px 9px;gap:8px}
+ .optionArt{width:30px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){.form .question .choice{transition:none}}

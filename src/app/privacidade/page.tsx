@@ -59,17 +59,11 @@ export default function Privacy() {
 
         <h2>2. Diagnóstico Digital e Comercial</h2>
         <p>
-          Ao iniciar o diagnóstico na página inicial ou em Contato, você acessa o
-          Google Forms dentro do site ou em uma nova aba. O Google pode processar
-          dados técnicos de acesso conforme sua{" "}
-          <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
-        </p>
-        <p>
           O formulário solicita nome, empresa, e-mail, WhatsApp, canais digitais,
           segmento empresarial, estrutura da operação, ferramentas utilizadas,
           necessidades e disponibilidade para uma reunião. Ao enviar, suas respostas
-          são coletadas pelo Google Forms para análise da WOA TEC. O site não envia
-          uma segunda cópia dessas respostas ao seu banco de dados.
+          e o plano de interesse, se selecionado, são enviados ao servidor da WOA TEC
+          e armazenados no Supabase para análise e retorno comercial.
         </p>
         <p>Não inclua senhas, documentos, dados financeiros ou informações sensíveis nas respostas.</p>
 

@@ -1,6 +1,6 @@
 import { ArrowIcon } from "@/components/icons";
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import Link from "next/link";
 import { Logo } from "@/components/ui";
 import { Navigation } from "@/components/navigation";
@@ -14,9 +14,9 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
-const space = Space_Grotesk({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-space",
+  variable: "--font-manrope",
   display: "swap",
 });
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
-      <body className={`${inter.variable} ${space.variable}`}>
+      <body className={`${inter.variable} ${manrope.variable}`}>
         <a href="#conteudo" className="skip-link">
           Pular para o conteúdo
         </a>
